@@ -2,6 +2,14 @@
 
 if( isset( $_GET[ 'Change' ] ) ) {
 	// Get input
+	
+	
+
+	if( isset( $_GET[ 'Change' ] ) ) {
+	// Check Anti-CSRF token
+		checkToken( $_REQUEST[ 'user_token' ], $_SESSION[ 'session_token' ], 'index.php' );
+	}	
+
 	$pass_new  = $_GET[ 'password_new' ];
 	$pass_conf = $_GET[ 'password_conf' ];
 
@@ -23,7 +31,11 @@ if( isset( $_GET[ 'Change' ] ) ) {
 		$html .= "<pre>Passwords did not match.</pre>";
 	}
 
+
+
 	((is_null($___mysqli_res = mysqli_close($GLOBALS["___mysqli_ston"]))) ? false : $___mysqli_res);
+
+generateSessionToken();
 }
 
 ?>
